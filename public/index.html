@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeFlow Diagnostic Center - AI-powered vulnerability scanner for client-server communication.">
+  <title>CodeFlow Diagnostic Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+  <div class="bg-particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-pulse">
+          <img src="logo.png" class="logo-image" alt="CodeFlow Logo" width="44" height="44">
+        </div>
+        <div>
+          <h1 data-i18n="title">CodeFlow Diagnostic Center</h1>
+          <p class="tagline" data-i18n="tagline">AI-Powered Vulnerability Scanner</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher" id="lang-switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="zh">ZH</button>
+        </div>
+        <div class="header-badge">DX-Ray Hackathon</div>
+        <div class="status-dot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="hero-diagram">
+          <svg viewBox="0 0 120 80" width="120" height="80" fill="none">
+            <rect x="4" y="10" width="35" height="55" rx="4" stroke="#3b82f6" stroke-width="1" opacity="0.8"/>
+            <text x="21" y="42" text-anchor="middle" fill="#60a5fa" font-size="7" font-family="Inter">CLT</text>
+            <rect x="80" y="10" width="35" height="55" rx="4" stroke="#8b5cf6" stroke-width="1" opacity="0.8"/>
+            <text x="97" y="42" text-anchor="middle" fill="#a78bfa" font-size="7" font-family="Inter">SRV</text>
+            <line x1="39" y1="30" x2="80" y2="30" stroke="#ef4444" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6"/>
+            <line x1="39" y1="45" x2="80" y2="45" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6"/>
+            <circle cx="60" cy="30" r="3" fill="#ef4444" opacity="0.4"/><circle cx="60" cy="45" r="3" fill="#f59e0b" opacity="0.4"/>
+          </svg>
+        </div>
+        <p class="hero-text" data-i18n="heroDesc">Upload Client and Server code snippets to scan for critical data validation mismatches and security gaps. Supports all programming languages -- paste code or upload entire project folders. You can upload one or two scripts.</p>
+      </div>
+    </section>
+
+    <!-- Demo Video -->
+    <section class="demo-section">
+      <div class="demo-video-container" id="video-container">
+        <video class="demo-video" id="demo-video" src="demo.mp4" loop playsinline preload="metadata"></video>
+        
+        <!-- Big Play Overlay -->
+        <button class="big-play-btn" id="big-play-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <!-- Custom Controls Overlay -->
+        <div class="video-controls" id="video-controls">
+          <button class="control-btn" id="play-pause-btn" aria-label="Play/Pause">
+            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pause-icon" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          
+          <div class="progress-wrap">
+            <div class="progress-container" id="progress-container">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+          </div>
+          
+          <div class="time-display">
+            <span id="current-time">0:00</span> / <span id="duration-time">0:00</span>
+          </div>
+          
+          <button class="control-btn" id="mute-btn" aria-label="Mute/Unmute">
+            <!-- Unmuted icon -->
+            <svg id="vol-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <!-- Muted icon -->
+            <svg id="mute-icon" viewBox="0 0 24 24" fill="currentColor" class="hidden"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          
+          <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Selector -->
+    <section class="category-section">
+      <label class="section-label" data-i18n="categoryLabel">Project Type</label>
+      <div class="category-grid" id="category-grid">
+        <button class="cat-btn active" data-cat="website">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="18" x2="15" y2="18"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            <span data-i18n="catWebsite">Website</span>
+          </span>
+        </button>
+        <button class="cat-btn" data-cat="game">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="14" y2="14"/><line x1="12" y1="12" x2="16" y2="12"/></svg>
+            <span data-i18n="catGame">Game</span>
+          </span>
+        </button>
+        <button class="cat-btn" data-cat="mobile">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="6" y1="5" x2="18" y2="5"/><line x1="6" y1="18" x2="18" y2="18"/><circle cx="12" cy="20" r="0.5" fill="currentColor"/></svg>
+            <span data-i18n="catMobile">Mobile App</span>
+          </span>
+        </button>
+        <button class="cat-btn" data-cat="desktop">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span data-i18n="catDesktop">Desktop App</span>
+          </span>
+        </button>
+        <button class="cat-btn" data-cat="api">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+            <span data-i18n="catApi">API / Service</span>
+          </span>
+        </button>
+        <button class="cat-btn" data-cat="iot">
+          <span class="cat-btn-inner">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M7.5 7.5a6.4 6.4 0 010 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a11 11 0 010 15M19.5 4.5a11 11 0 010 15"/></svg>
+            <span data-i18n="catIot">IoT / Embedded</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Input Mode Toggle -->
+    <section class="input-section">
+      <div class="mode-toggle">
+        <button class="mode-btn active" data-mode="text" id="mode-text-btn">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="16" height="16" rx="3"/><line x1="5" y1="7" x2="15" y2="7"/><line x1="5" y1="10.5" x2="12" y2="10.5"/><line x1="5" y1="14" x2="9" y2="14"/></svg>
+          <span data-i18n="modeText">Paste Code</span>
+        </button>
+        <button class="mode-btn" data-mode="files" id="mode-files-btn">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V16a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5l-2-2H4a2 2 0 00-2 2z"/></svg>
+          <span data-i18n="modeFiles">Upload Files</span>
+        </button>
+      </div>
+
+      <!-- TEXT MODE -->
+      <div class="input-mode" id="text-mode">
+        <div class="input-grid">
+          <div class="input-card" id="client-card">
+            <div class="card-header">
+              <div class="card-label"><span class="card-dot client-dot"></span><span data-i18n="labelClient">Patient 1: Client Code</span></div>
+              <span class="card-hint" data-i18n="hintClient">e.g., game script, web frontend</span>
+            </div>
+            <div class="editor-wrap">
+              <div class="line-numbers" id="client-lines">1</div>
+              <textarea id="client-code" spellcheck="false" data-i18n-placeholder="phClient"></textarea>
+            </div>
+          </div>
+          <div class="input-card" id="server-card">
+            <div class="card-header">
+              <div class="card-label"><span class="card-dot server-dot"></span><span data-i18n="labelServer">Patient 2: Server Code</span></div>
+              <span class="card-hint" data-i18n="hintServer">e.g., API handler, backend script</span>
+            </div>
+            <div class="editor-wrap">
+              <div class="line-numbers" id="server-lines">1</div>
+              <textarea id="server-code" spellcheck="false" data-i18n-placeholder="phServer"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILES MODE -->
+      <div class="input-mode hidden" id="files-mode">
+        <div class="input-grid">
+          <div class="upload-card" id="client-upload-card">
+            <div class="card-header">
+              <div class="card-label"><span class="card-dot client-dot"></span><span data-i18n="labelClientFiles">Patient 1: Client Files</span></div>
+              <span class="card-hint" data-i18n="hintClientFiles">Frontend / Client-side project</span>
+            </div>
+            <div class="upload-zone" id="client-drop-zone">
+              <input type="file" id="client-files-input" multiple webkitdirectory class="file-input-hidden">
+              <button class="folder-button" type="button">
+                <div class="folder-container"><div class="folder folder_one"></div><div class="folder folder_two"></div><div class="folder folder_three"></div><div class="folder folder_four"></div></div>
+                <div class="folder-active-line"></div>
+              </button>
+              <p class="upload-text" data-i18n="uploadText">Click to browse or drop folder here</p>
+              <p class="upload-hint" data-i18n="uploadHint">Supports all file types and languages</p>
+            </div>
+            <div class="file-list" id="client-file-list"></div>
+          </div>
+          <div class="upload-card" id="server-upload-card">
+            <div class="card-header">
+              <div class="card-label"><span class="card-dot server-dot"></span><span data-i18n="labelServerFiles">Patient 2: Server Files</span></div>
+              <span class="card-hint" data-i18n="hintServerFiles">Backend / Server-side project</span>
+            </div>
+            <div class="upload-zone" id="server-drop-zone">
+              <input type="file" id="server-files-input" multiple webkitdirectory class="file-input-hidden">
+              <button class="folder-button" type="button">
+                <div class="folder-container"><div class="folder folder_one"></div><div class="folder folder_two"></div><div class="folder folder_three"></div><div class="folder folder_four"></div></div>
+                <div class="folder-active-line"></div>
+              </button>
+              <p class="upload-text" data-i18n="uploadText">Click to browse or drop folder here</p>
+              <p class="upload-hint" data-i18n="uploadHint">Supports all file types and languages</p>
+            </div>
+            <div class="file-list" id="server-file-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="comments-section">
+        <label class="section-label" data-i18n="commentsLabel">Additional Notes (optional)</label>
+        <textarea id="comments" class="comments-textarea" rows="3" data-i18n-placeholder="phComments"></textarea>
+      </div>
+
+      <!-- Fancy Scan Button -->
+      <div class="scan-wrapper">
+        <button class="fancy-btn" id="scan-btn">
+          <span class="fancy-btn-bg">
+            <span class="fancy-btn-bg-layers">
+              <span class="fancy-btn-bg-layer fancy-btn-bg-layer-1 -purple"></span>
+              <span class="fancy-btn-bg-layer fancy-btn-bg-layer-2 -turquoise"></span>
+              <span class="fancy-btn-bg-layer fancy-btn-bg-layer-3 -yellow"></span>
+            </span>
+          </span>
+          <span class="fancy-btn-inner">
+            <span class="fancy-btn-inner-static">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+              <span data-i18n="scanBtn">Perform Full Diagnostic Scan</span>
+            </span>
+            <span class="fancy-btn-inner-hover">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+              <span data-i18n="scanBtnHover">Launch Analysis</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <section class="loading-section hidden" id="loading-section">
+      <div class="loading-card">
+        <div class="scanner-anim-custom">
+          <p class="loader"><span data-i18n="loadingTextScan">Scan</span></p>
+        </div>
+        <p class="loading-text" data-i18n="loadingText">Scanning code pathways for vulnerabilities...</p>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <section class="error-section hidden" id="error-section">
+      <div class="error-card">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="15.5" r="0.5" fill="#ef4444"/></svg>
+        <p id="error-msg"></p>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-section hidden" id="results-section">
+      <!-- Enhanced Schematic Diagram -->
+      <div class="schematic-card">
+        <div class="schematic-label" data-i18n="dataFlowLabel">Data Flow Analysis</div>
+        <svg id="schematic-svg" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="clientGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(59,130,246,0.2)"/><stop offset="100%" stop-color="rgba(59,130,246,0.03)"/></linearGradient>
+            <linearGradient id="serverGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(139,92,246,0.2)"/><stop offset="100%" stop-color="rgba(139,92,246,0.03)"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="glowStrong"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- Client Block -->
+          <rect x="30" y="20" width="220" height="240" rx="12" fill="url(#clientGrad)" stroke="#3b82f6" stroke-width="1"/>
+          <text x="140" y="50" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="800" font-family="Inter">CLIENT</text>
+          <line x1="50" y1="62" x2="230" y2="62" stroke="rgba(96,165,250,0.15)" stroke-width="0.5"/>
+          <!-- Client layers -->
+          <rect x="50" y="74" width="180" height="26" rx="5" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+          <text x="60" y="92" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">User Input Layer</text>
+          <rect x="50" y="108" width="180" height="26" rx="5" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+          <text x="60" y="126" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Client Validation</text>
+          <rect x="50" y="142" width="180" height="26" rx="5" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+          <text x="60" y="160" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Data Transmission</text>
+          <rect x="50" y="176" width="180" height="26" rx="5" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+          <text x="60" y="194" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">State Management</text>
+          <rect x="50" y="210" width="180" height="26" rx="5" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.15)" stroke-width="0.5"/>
+          <text x="60" y="228" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Trust Boundary</text>
+
+          <!-- Server Block -->
+          <rect x="550" y="20" width="220" height="240" rx="12" fill="url(#serverGrad)" stroke="#8b5cf6" stroke-width="1"/>
+          <text x="660" y="50" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="800" font-family="Inter">SERVER</text>
+          <line x1="570" y1="62" x2="750" y2="62" stroke="rgba(167,139,250,0.15)" stroke-width="0.5"/>
+          <rect x="570" y="74" width="180" height="26" rx="5" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5"/>
+          <text x="580" y="92" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Receive / Parse</text>
+          <rect x="570" y="108" width="180" height="26" rx="5" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5"/>
+          <text x="580" y="126" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Server Validation</text>
+          <rect x="570" y="142" width="180" height="26" rx="5" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5"/>
+          <text x="580" y="160" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Business Logic</text>
+          <rect x="570" y="176" width="180" height="26" rx="5" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5"/>
+          <text x="580" y="194" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Authorization</text>
+          <rect x="570" y="210" width="180" height="26" rx="5" fill="rgba(139,92,246,0.06)" stroke="rgba(139,92,246,0.15)" stroke-width="0.5"/>
+          <text x="580" y="228" fill="rgba(148,163,184,0.8)" font-size="10" font-family="Inter" font-weight="500">Data Persistence</text>
+
+          <!-- Dynamic connection lines go here -->
+          <g id="connection-lines"></g>
+        </svg>
+      </div>
+
+      <!-- Report Header -->
+      <div class="report-header">
+        <h2 data-i18n="reportTitle">Diagnostic Report</h2>
+        <span class="vuln-count" id="vuln-count"></span>
+      </div>
+      <div class="results-grid" id="results-grid"></div>
+
+      <div class="raw-output hidden" id="raw-output">
+        <h3>Raw Analysis</h3>
+        <pre id="raw-content"></pre>
+      </div>
+    </section>
+
+    <!-- Feedback Bar -->
+    <section class="feedback-section">
+      <div class="feedback-bar">
+        <button class="feedback-btn" data-reaction="Like" aria-label="Like">👍</button>
+        <button class="feedback-btn" data-reaction="Cheer" aria-label="Cheer">👏🏻</button>
+        <button class="feedback-btn" data-reaction="Celebrate" aria-label="Celebrate">🎉</button>
+        <button class="feedback-btn" data-reaction="Appreciate" aria-label="Appreciate">✨</button>
+        <button class="feedback-btn" data-reaction="Smile" aria-label="Smile">🙂</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>CodeFlow Diagnostic Center -- DX-Ray Hackathon 2026</p>
+      <div class="social-links">
+        <a href="https://discordapp.com/users/2dxk" title="Discord: 2dxk" target="_blank" class="social-link">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+          </svg>
+          <span>2dxk</span>
+        </a>
+        <a href="https://www.instagram.com/sobhisobhis/?hl=en" title="Instagram: @sobhisobhis" target="_blank" class="social-link">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm8.5 1.5h-8.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5zM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 1.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.25a1.125 1.125 0 1 1 0 2.25 1.125 1.125 0 0 1 0-2.25z"/>
+          </svg>
+          <span>sobhisobhis</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
